@@ -1,0 +1,37 @@
+plugins {
+    id 'java'
+}
+
+version = '1.0.0'
+base.archivesName = 'ghost-cost'
+
+repositories {
+    mavenCentral()
+    maven { url 'https://www.jitpack.io' }
+}
+
+ext {
+    mindustryVersion = 'v159.7'
+    arcVersion = 'v159.7'
+}
+
+dependencies {
+    compileOnly "com.github.Anuken.Arc:arccore:$arcVersion"
+    compileOnly "com.github.Anuken.Mindustry:core:$mindustryVersion"
+}
+
+jar {
+    from(rootDir) {
+        include 'mod.json'
+    }
+}
+
+task deploy(type: Jar) {
+    dependsOn jar
+    archiveFileName = 'ghost-cost.jar'
+    destinationDirectory = file("$System.getenv('HOME')/.local/share/Mindustry/mods")
+    from(rootDir) {
+        include 'mod.json'
+    }
+    from sourceSets.main.output
+}

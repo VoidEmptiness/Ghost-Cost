@@ -1,0 +1,5 @@
+build/
+*.class
+ghost-cost.jar
+.opencode/
+.swarm/

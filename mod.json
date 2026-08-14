@@ -1,0 +1,10 @@
+{
+  "name": "ghost-cost",
+  "displayName": "Ghost Cost",
+  "author": "void",
+  "description": "Показывает общую стоимость в ресурсах всех блоков, которые вы поставили, но ещё не построили (ждут стройки).",
+  "version": "1.0.0",
+  "minGameVersion": "159",
+  "java": true,
+  "main": "ghostcost.GhostCostMod"
+}
