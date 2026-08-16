@@ -47,7 +47,6 @@ public class GhostCostMod extends Mod {
             }
             hud = new Table();
             hud.name = "ghost-cost-hud";
-            hud.background(Styles.grayPanel);
             hud.touchable = Touchable.childrenOnly;
             hud.margin(8f);
             Vars.ui.hudGroup.addChild(hud);
@@ -119,7 +118,7 @@ public class GhostCostMod extends Mod {
             }
 
             hud.visible = true;
-            hud.setPosition(Core.graphics.getWidth() * 0.75f, Core.graphics.getHeight() - 50f, Align.top);
+            hud.setPosition(Core.graphics.getWidth() * 0.75f, Core.graphics.getHeight(), Align.top);
 
             if(Time.time - lastLog > 5f){
                 lastLog = Time.time;
@@ -405,5 +404,6 @@ public class GhostCostMod extends Mod {
         btn.touchable = Touchable.enabled;
         btn.clicked(() -> reset("button"));
         hud.add(btn).padTop(6f).height(28f).width(110f);
+        hud.pack();
     }
 }
