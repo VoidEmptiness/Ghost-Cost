@@ -6,6 +6,8 @@
 
 ## <a id="english"></a> English
 
+The mod is available on NexusMods: https://www.nexusmods.com/mindustry/mods/4
+
 # Ghost Cost
 
 A Mindustry overlay mod that shows in the corner of the screen a list of blocks queued for construction but not yet finished (ghosts), along with their total resource cost.
@@ -40,6 +42,8 @@ The mod writes a diagnostic log to `~/.local/share/Mindustry/ghost-cost-debug.lo
 ---
 
 ## <a id="russian"></a> Русский
+
+Этот мод доступен на NexusMods: https://www.nexusmods.com/mindustry/mods/4
 
 # Ghost Cost
 
