@@ -71,6 +71,16 @@ public class GhostCostMod extends Mod {
                     hud.setPosition(nx, ny);
                     placed = true;
                 }
+
+                @Override
+                public void touchUp(InputEvent event, float x, float y, int pointer, KeyCode button){
+                    Core.settings.putFloat("ghost-cost.x", hud.x);
+                    Core.settings.putFloat("ghost-cost.y", hud.y);
+                    try{
+                        Core.settings.forceSave();
+                    }catch(Throwable ignored){
+                    }
+                }
             });
             Vars.ui.hudGroup.addChild(hud);
 
@@ -143,7 +153,15 @@ public class GhostCostMod extends Mod {
             hud.visible = true;
             if(!placed){
                 placed = true;
-                hud.setPosition(Core.graphics.getWidth() * 0.75f, Core.graphics.getHeight(), Align.top);
+                if(Core.settings.has("ghost-cost.x")){
+                    float sx = Mathf.clamp(Core.settings.getFloat("ghost-cost.x", 0f),
+                        0f, Math.max(0f, Core.graphics.getWidth() - hud.getWidth()));
+                    float sy = Mathf.clamp(Core.settings.getFloat("ghost-cost.y", 0f),
+                        0f, Math.max(0f, Core.graphics.getHeight() - hud.getHeight()));
+                    hud.setPosition(sx, sy);
+                }else{
+                    hud.setPosition(Core.graphics.getWidth() * 0.75f, Core.graphics.getHeight(), Align.top);
+                }
             }
 
             if(Time.time - lastLog > 5f){
@@ -423,10 +441,10 @@ public class GhostCostMod extends Mod {
             hud.row();
         }
         if(items.isEmpty()){
-            hud.add(new Label("[gray]нет призраков[]")).left();
+            hud.add(new Label("[gray]no ghosts[]")).left();
             hud.row();
         }
-        TextButton btn = new TextButton("[accent]Сброс[]", Styles.defaultt);
+        TextButton btn = new TextButton("[accent]Reset[]", Styles.defaultt);
         btn.touchable = Touchable.enabled;
         btn.clicked(() -> reset("button"));
         hud.add(btn).padTop(6f).height(28f).width(110f);
