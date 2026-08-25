@@ -3,3 +3,4 @@ build/
 ghost-cost.jar
 .opencode/
 .swarm/
+.gradle

@@ -3,8 +3,12 @@ package ghostcost;
 import arc.Core;
 import arc.Events;
 import arc.files.Fi;
+import arc.math.Mathf;
 import arc.math.geom.QuadTree;
+import arc.scene.event.InputEvent;
+import arc.scene.event.InputListener;
 import arc.scene.event.Touchable;
+import arc.input.KeyCode;
 import arc.scene.ui.Image;
 import arc.scene.ui.Label;
 import arc.scene.ui.TextButton;
@@ -35,6 +39,7 @@ public class GhostCostMod extends Mod {
     private String lastSig = "";
     private int frames;
     private float lastLog;
+    private boolean placed;
     private final ObjectSet<Long> pendingRemove = new ObjectSet<>();
 
     @Override
@@ -47,8 +52,26 @@ public class GhostCostMod extends Mod {
             }
             hud = new Table();
             hud.name = "ghost-cost-hud";
-            hud.touchable = Touchable.childrenOnly;
+            hud.touchable = Touchable.enabled;
             hud.margin(8f);
+            hud.addListener(new InputListener(){
+                float sx, sy;
+
+                @Override
+                public boolean touchDown(InputEvent event, float x, float y, int pointer, KeyCode button){
+                    sx = x;
+                    sy = y;
+                    return true;
+                }
+
+                @Override
+                public void touchDragged(InputEvent event, float x, float y, int pointer){
+                    float nx = Mathf.clamp(hud.x + x - sx, 0f, Core.graphics.getWidth() - hud.getWidth());
+                    float ny = Mathf.clamp(hud.y + y - sy, 0f, Core.graphics.getHeight() - hud.getHeight());
+                    hud.setPosition(nx, ny);
+                    placed = true;
+                }
+            });
             Vars.ui.hudGroup.addChild(hud);
 
             Events.run(Trigger.update, this::update);
@@ -118,7 +141,10 @@ public class GhostCostMod extends Mod {
             }
 
             hud.visible = true;
-            hud.setPosition(Core.graphics.getWidth() * 0.75f, Core.graphics.getHeight(), Align.top);
+            if(!placed){
+                placed = true;
+                hud.setPosition(Core.graphics.getWidth() * 0.75f, Core.graphics.getHeight(), Align.top);
+            }
 
             if(Time.time - lastLog > 5f){
                 lastLog = Time.time;

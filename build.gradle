@@ -15,8 +15,16 @@ ext {
     arcVersion = 'v159.7'
 }
 
+sourceSets {
+    main {
+        java {
+            srcDirs = ['src']
+        }
+    }
+}
+
 dependencies {
-    compileOnly "com.github.Anuken.Arc:arccore:$arcVersion"
+    compileOnly "com.github.Anuken.Arc:arc-core:$arcVersion"
     compileOnly "com.github.Anuken.Mindustry:core:$mindustryVersion"
 }
 
